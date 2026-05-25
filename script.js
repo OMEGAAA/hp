@@ -52,8 +52,8 @@ if (contactForm) {
       `ふりがな: ${data.get('kana') || ''}`,
       `メールアドレス: ${data.get('email') || ''}`,
       `電話番号: ${data.get('tel') || ''}`,
-      `ご年齢 / 学年: ${data.get('age') || ''}`,
-      `ご希望日 / 連絡可能な時間帯: ${data.get('preferred') || ''}`,
+      `年齢 / 学年: ${data.get('age') || ''}`,
+      `希望日 / 連絡可能な時間帯: ${data.get('preferred') || ''}`,
       '',
       '相談内容:',
       data.get('message') || ''
@@ -61,7 +61,7 @@ if (contactForm) {
     const body = lines.join('\n');
     copyText(body).catch(() => {});
     window.open('https://agekke-ssc.com/contact/', '_blank', 'noopener');
-    status.textContent = '入力内容をコピーし、公式相談フォームを開きました。フォームの詳細欄へ貼り付けて送信してください。';
+    status.textContent = '入力内容をコピーし、公式お問い合わせフォームを開きました。フォームの詳細欄へ貼り付けて送信してください。';
     status.classList.add('is-visible');
   });
 }
@@ -117,6 +117,8 @@ if (motionOk && 'IntersectionObserver' in window) {
     ...$$('.facility-grid a.facility-card'),
     ...$$('.concept-copy'),
     ...$$('.concept-panel div'),
+    ...$$('.tieup-copy'),
+    ...$$('.tieup-panel article'),
     ...$$('.calendar-card'),
     ...$$('.event-list'),
     ...$$('.media'),
